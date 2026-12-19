@@ -32,11 +32,18 @@ If you need to install or refresh it manually:
 The exporter loads `de_core_news_lg`, `de_core_news_md`, or `de_core_news_sm`
 when available and uses spaCy lemmas to collapse verb forms such as `wählt`
 and `wählen`. It also uses `german-nouns` for noun article/plural display.
-On Python 3.14, install the packaged noun data without its parser dependency:
+Install the packaged noun data without its parser dependency, on every Python
+version:
 
 ```sh
 .venv/bin/python -m pip install --no-deps german-nouns==1.2.5
 ```
+
+`german-nouns` is not listed in `pyproject.toml` on purpose. Its only declared
+dependency, `wiktionary-de-parser`, is used by its Wiktionary dump parser and
+not by the noun lookup this project imports, but it caps `lxml` below 5. That
+version of `lxml` has known vulnerabilities and no wheels for Python 3.13 or
+newer. `pip check` reports the missing parser; that is expected.
 
 The exporter still runs if `german-nouns` is unavailable; noun display then
 falls back to the observed token or the small built-in fallback map.
